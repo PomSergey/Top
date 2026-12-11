@@ -454,8 +454,8 @@ function renderRanking(ranking){
     const note = document.createElement('div');
     note.className = 'note';
     note.innerHTML =
-        '(по тел.: <span class="note-phone">+79800881969</span>) ' +
-        'или по ссылкам';
+        '<div>(по тел.: <span class="note-phone">+79800881969</span>, Ozon Bank и T-Bank)</div>' +
+        '<div style="text-align:center;">или по ссылкам</div>';
 
     document.getElementById('table').replaceChildren(table, note);
 
