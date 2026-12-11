@@ -100,16 +100,16 @@ td{padding:0 1px;white-space:nowrap;}
 .total-value{margin-left:8px;}
 .note{
     color:#fff;
-    font-size:21px;
+    font-size:clamp(16px, 5.2vw, 24px);
+    font-weight:bold;
     margin-top:2px;
     line-height:1.15;
     display:inline-block;
-    white-space:nowrap;
+    max-width:calc(100vw - 26px);
 }
 .note-phone{
     color:#75d4df;
-    font-size:24px;
-    font-weight:bold;
+    white-space:nowrap;
     text-decoration:underline;
     text-decoration-thickness:1px;
     text-underline-offset:2px;
