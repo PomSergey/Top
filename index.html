@@ -33,25 +33,19 @@ body{
 table{border-collapse:collapse;}
 td{padding:0 1px;white-space:nowrap;}
 .name{min-width:90px;padding-right:12px;}
-.goals-heading td{
-    color:#75d4df!important;
-    font-weight:bold;
-    font-size:20px;
-    line-height:1.05;
-    padding-top:12px;
-}
 .goal td{
     color:#75d4df!important;
     font-weight:bold;
     font-size:20px;
     padding-bottom:5px;
 }
-.goal-name{min-width:230px;max-width:230px;padding-right:8px;white-space:normal;}
-.goal-bar-cell{padding-left:8px;}
+.goal .goal-name{font-family:Arial,sans-serif;font-size:22px;font-weight:800;white-space:nowrap;padding-top:12px;padding-bottom:5px;}
+.goal-bar-cell{padding:0 0 5px!important;}
 .goal-bar{
     position:relative;
-    width:100px;
-    height:24px;
+    width:100%;
+    box-sizing:border-box;
+    height:30px;
     overflow:hidden;
     border:1px solid #58c9dc;
     border-radius:8px;
@@ -68,9 +62,9 @@ td{padding:0 1px;white-space:nowrap;}
     border-radius:7px;
     background:linear-gradient(
         90deg,
-        #009dcc 0%,
-        #00e6b8 68%,
-        #a6ff00 100%
+        #00bfff 0%,
+        #00ef9b 68%,
+        #d4ff00 100%
     );
     box-shadow:inset 0 1px 0 rgba(255,255,255,.5);
     transition:width .5s ease;
@@ -92,7 +86,7 @@ td{padding:0 1px;white-space:nowrap;}
     align-items:center;
     justify-content:center;
     color:#fff;
-    font-size:15px;
+    font-size:19px;
     font-weight:bold;
     -webkit-text-stroke:.35px rgba(0,0,0,.95);
     text-shadow:0 1px 2px #000;
@@ -404,18 +398,17 @@ function renderRanking(ranking){
         addCell(row, formatMoney(donor.amount) + ' ₽', 2);
     });
 
-    const heading = table.insertRow();
-    heading.className = 'goals-heading';
-    addCell(heading, 'СБОРЫ:', 4);
-
     ranking.goals.forEach(goal => {
         const row = table.insertRow();
         row.className = 'goal';
 
-        addCell(row, goal.label, 2, 'goal-name');
+        addCell(row, goal.label, 4, 'goal-name');
+
+        const barRow = table.insertRow();
+        barRow.className = 'goal';
 
         const barCell = document.createElement('td');
-        barCell.colSpan = 2;
+        barCell.colSpan = 4;
         barCell.className = 'goal-bar-cell';
 
         const bar = document.createElement('div');
@@ -447,7 +440,7 @@ function renderRanking(ranking){
         bar.appendChild(fill);
         bar.appendChild(value);
         barCell.appendChild(bar);
-        row.appendChild(barCell);
+        barRow.appendChild(barCell);
     });
 
     const total = table.insertRow();
