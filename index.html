@@ -46,7 +46,7 @@ td{padding:0 1px;white-space:nowrap;}
     font-size:20px;
     padding-bottom:5px;
 }
-.goal-name{min-width:230px;padding-right:8px;}
+.goal-name{min-width:230px;max-width:230px;padding-right:8px;white-space:normal;}
 .goal-bar-cell{padding-left:8px;}
 .goal-bar{
     position:relative;
@@ -198,7 +198,7 @@ tr:nth-child(n+2){color:white;}
 
 const SHEET_ID = '1sAXV8JkUMcH2km5rjaGfEhV44Nq8RE2TT3OWf05anOI';
 const GOALS = [
-    {name:'Новый телефон', label:'СБОР НА НОВЫЙ ТЕЛЕФОН', target:50000 * 100}
+    {name:'Курс китайского (6 месяцев)', label:'СБОР НА КУРС КИТАЙСКОГО (6 МЕСЯЦЕВ)', target:70000 * 100}
 ];
 const MAX_DONORS = 10;
 const REFRESH_MS = 5000;
@@ -343,7 +343,7 @@ function buildRanking(rows, now = new Date()){
         const selected = String(row[2] ?? '').trim();
         if(!selected) continue;
         // Завершённый сбор остаётся в архиве и не считается ошибкой.
-        if(['филиппины', 'стабилизатор'].includes(selected.toLocaleLowerCase('ru-RU'))) continue;
+        if(['филиппины', 'стабилизатор', 'новый телефон'].includes(selected.toLocaleLowerCase('ru-RU'))) continue;
 
         const goal = GOALS.find(item =>
             item.name.toLocaleLowerCase('ru-RU') ===
